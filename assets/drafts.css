@@ -152,6 +152,72 @@
   margin-top: 0.4rem;
 }
 
+.salary-poll {
+  margin: 1.8rem 0 2rem;
+  padding: clamp(1rem, 4vw, 1.4rem);
+  border-top: 4px solid var(--red);
+  background: var(--paper-deep);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.salary-poll h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.salary-poll p {
+  margin: 0 0 0.75rem;
+}
+
+.salary-poll label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.salary-poll-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.salary-poll input,
+.salary-poll button {
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font: inherit;
+}
+
+.salary-poll input {
+  flex: 0 1 9rem;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  background: var(--paper-light);
+}
+
+.salary-poll button {
+  color: var(--paper-light);
+  background: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.salary-poll button:not(:disabled):hover { background: var(--blue); }
+.salary-poll button:disabled { opacity: 0.72; cursor: wait; }
+.salary-poll .salary-poll-note { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.salary-poll-message:empty { margin: 0; }
+.salary-poll-message:not(:empty) { margin: 0.65rem 0 0; }
+.salary-poll-result { margin-top: 0.75rem; }
+.salary-poll-result p { margin-bottom: 0.15rem; }
+.salary-poll-result strong { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+
 @media (max-width: 720px) {
   .draft-banner {
     margin-top: 1.25rem;

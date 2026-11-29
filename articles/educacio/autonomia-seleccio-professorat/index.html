@@ -12,9 +12,10 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/styles.css?v=20261104-instagram">
-    <link rel="stylesheet" href="/assets/drafts.css?v=20261021-format-articles">
+    <link rel="stylesheet" href="/assets/drafts.css?v=20261129-enquesta-sou">
     <script src="/assets/main.js?v=20261104-instagram" defer></script>
     <script src="/assets/instagram-share.js?v=20261104-instagram" defer></script>
+    <script src="/assets/enquesta-sou.js?v=20261129" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#article">Ves a l’esborrany</a>
@@ -71,6 +72,24 @@
 
         <article class="article-body draft-body">
           <p class="article-lead">Si l'educació és tan important com diuen, per què no posem els sous dels professors públics a 5.000€ al mes? O al contrari, si els professors són uns incompetents sense estudis, per què no els donem el sou mínim? Abans de seguir llegint intenta fer l'exercici de rumiar quin hauria de ser el sou just.</p>
+          <section class="salary-poll" aria-labelledby="enquesta-sou-pregunta" data-salary-poll data-endpoint="https://script.google.com/macros/s/AKfycbze_EXnG5vqhusbvgMTaKrgLqjVr6zuqca2vzsAlNvjHzqu6le2pjmN4-aOg9uLSb1X/exec" hidden>
+            <h3 id="enquesta-sou-pregunta">Quin sou brut mensual creus que hauria de cobrar un professor de primària o secundària?</h3>
+            <form method="post" aria-labelledby="enquesta-sou-pregunta">
+              <p id="enquesta-sou-ajuda">Pensa en una mensualitat ordinària a jornada completa.</p>
+              <label for="enquesta-sou-import">Import en euros</label>
+              <div class="salary-poll-fields">
+                <input id="enquesta-sou-import" name="amount" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="2500" aria-describedby="enquesta-sou-ajuda enquesta-sou-privacitat" required>
+                <button type="submit">Envia i veu la mitjana</button>
+              </div>
+              <p id="enquesta-sou-privacitat" class="salary-poll-note">El servei de Google desa l’import i un codi aleatori per recordar el vot en aquest navegador.</p>
+            </form>
+            <p class="salary-poll-message" role="status" aria-live="polite"></p>
+            <div class="salary-poll-result" data-poll-result tabindex="-1" hidden>
+              <p>Mitjana de les respostes</p>
+              <p><strong data-poll-average></strong> bruts al mes</p>
+              <p class="salary-poll-note" data-poll-count></p>
+            </div>
+          </section>
           <p>Jo no m’atreveixo a fixar una xifra i no confio que ningú sàpiga quina és la correcta. Els qui som liberals creiem que, quan hi ha prou competència, el mercat és la millor eina per assignar els preus. Els més socialistes, en canvi, sí es veuen capacitats per fixar una xifra. Amb quin criteri? És un misteri. El que és evident és que aquesta xifra als mestres de la pública no els ha convencut. I coincideixo en la necessitat de fer vaga per demanar canvis (no només de sou), doncs la responsabilitat i habilitat que implica la seva feina és enorme. Però el que sí els ha convençut és l'eina que aplica aquesta xifra: l'estat. En les demandes presentades pels diferents sindicats que representen el sector no he vist enlloc que es demani la liberalitzacó de la contractació. I és aquest, segons el meu entendre, el vosre gran error.</p>
           <p>A Catalunya uns set de cada deu docents treballen en centres públics. Això converteix a la Generalitat en l’ocupador dominant i, en conseqüència, es carrega el mercat. Doncs l'estat (espanyol i català a parts iguals) guanya el poder de dixar el sou que vulgui. La hipòtesi que vull explorar és que aquesta posició li dona poder de monopsoni i li permet pagar sous més baixos que si hagués de competir amb més ocupadors. I si la pública és la principal alternativa laboral dels docents, els centres privats també poden tenir menys pressió per oferir sous més alts. Si el 70% de les places de mestres tenen un sou establert i innegociable de X, quin incentiu té una escola privada per oferir una plaça amb un sou superior a X? No oblidem que estem parlant d'un mercat on l'oferta de feina és força inferior a la demanda. Hi ha molts més professors que places. Comencem per veure qui contracta els professors, qui fixa cada part del sou i com ha evolucionat. En aquest article centraré l'atenció en només el professorat d'escoles i instituts. Els universitaris els deixo per un altre dia.</p>
 

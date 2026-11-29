@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Servei de l’enquesta de L’Ardit</title>
+</head>
+<body data-parent-origin="<?= parentOrigin ?>" data-channel="<?= channel ?>">
+  <script>
+    const { parentOrigin, channel } = document.body.dataset;
+    const parentPage = window.top;
+    window.addEventListener('message', event => {
+      const data = event.data;
+      if (event.source !== parentPage || event.origin !== parentOrigin || data?.type !== 'lardit-poll-request' ||
+          data.channel !== channel || typeof data.id !== 'string') return;
+
+      const send = result => parentPage.postMessage({
+        type: 'lardit-poll-result', channel, id: data.id, result
+      }, parentOrigin);
+
+      google.script.run
+        .withSuccessHandler(send)
+        .withFailureHandler(() => send({ error: 'unavailable' }))
+        .submitOrReadVote(data.payload);
+    });
+    parentPage.postMessage({ type: 'lardit-poll-ready', channel }, parentOrigin);
+  </script>
+</body>
+</html>
