@@ -470,6 +470,13 @@ button, input, textarea { font: inherit; }
 .article-figure picture { display: block; }
 .article-figure picture, .article-figure img { width: 100%; }
 .article-figure img { height: auto; }
+.article-chart-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.article-chart-pair img { max-width: 25rem; justify-self: center; scroll-margin-top: 2rem; }
 .article-figure figcaption { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); color: var(--muted); font-family: var(--sans); font-size: 0.82rem; line-height: 1.5; }
 .article-figure figcaption strong { color: var(--ink); }
 .article-figure.article-cover { width: min(100%, 28rem); margin: 2.4rem auto 3rem; }
