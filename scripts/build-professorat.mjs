@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = async name => JSON.parse(await readFile(path.join(root, 'assets/data/professorat', name), 'utf8'));
 const sweden = await read('salaris-suecia.json');
 const publicPay = await read('salaris-publics.json');
+const historicalComplements = await read('complements-publics.json');
 const composition = await read('components-sou-2026.json');
 const teacherMarket = await read('mercat-docent.json');
 const publicRows = publicPay.rows.map(r => ({ year: r.year, value: r.ordinary_monthly_base_eur }));
@@ -14,7 +15,7 @@ if (cpi.rows.length !== publicRows.length || cpi.rows[0].month !== cpi.constant_
     cpi.rows.some(({month, index}, i) => !month.startsWith(`${publicRows[i].year}-`) || !Number.isFinite(index) || index <= 0)) {
   throw new Error('Incomplete or invalid CPI series');
 }
-const realPublicRows = publicRows.map(({year, value}, i) => ({
+const deflateRows = rows => rows.map(({year, value}, i) => ({
   year,
   value: value * cpi.rows[0].index / cpi.rows[i].index,
 }));
@@ -73,7 +74,8 @@ function sectorCharts(mobile) {
   });
   return svg + '</svg>\n';
 }
-function chart(rows, mobile, title, subtitle, unit, max, tick, footnote, decimals, realRows) {
+function chart(rows, mobile, title, subtitle, unit, max, tick, footnote, decimals, real) {
+  const realRows = real?.rows;
   const width = mobile ? 360 : 760, height = mobile ? 370 : 420;
   const left = mobile ? 47 : 64, right = width - 24, top = 105, bottom = height - 65;
   const x = year => left + (year - rows[0].year) / (rows.at(-1).year - rows[0].year) * (right-left);
@@ -82,7 +84,7 @@ function chart(rows, mobile, title, subtitle, unit, max, tick, footnote, decimal
   const nominalLast = fmt(rows.at(-1).value, decimals);
   const nominalDesc = `${subtitle}. ${rows[0].year}: ${fmt(rows[0].value, decimals)} ${unit}; ${rows.at(-1).year}: ${nominalLast} ${unit}.`;
   const desc = realRows
-    ? `${nominalDesc} La línia vermella discontínua descompta l’IPC català. El sou base del 2026 equival a ${fmt(realRows.at(-1).value, decimals)} euros del desembre del 2005, amb l’IPC fins a l’octubre del 2026.`
+    ? `${nominalDesc} La línia vermella discontínua descompta l’IPC català. ${real.label} del 2026 equival a ${fmt(realRows.at(-1).value, decimals)} euros del desembre del 2005, amb l’IPC fins a l’octubre del 2026.`
     : `${nominalDesc} Imports nominals, sense descomptar la inflació.`;
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc"><title id="title">${esc(title)}</title><desc id="desc">${esc(desc)}</desc><rect width="${width}" height="${height}" fill="#f4efe5"/>`;
   svg += text(12, 25, title, mobile ? 15 : 18, 'start', '#132a38', 700);
@@ -124,6 +126,30 @@ for (const row of composition.components) {
     : row.single_payment_eur !== undefined ? cents(row.single_payment_eur) : cents(row.ordinary_monthly_eur) * row.payments;
   if (cents(row.annual_eur) !== expected) throw new Error(`Invalid annual calculation: ${row.id}`);
 }
+if (historicalComplements.rows.length !== publicRows.length - 1 ||
+    historicalComplements.rows.some(({year, destination_eur, specific_eur}, i) =>
+      year !== publicRows[i].year || ![destination_eur, specific_eur].every(value => Number.isFinite(value) && value > 0)) ||
+    composition.year !== publicRows.at(-1).year) {
+  throw new Error('Incomplete or invalid public complements series');
+}
+const complementRows = historicalComplements.rows.map(({year, destination_eur, specific_eur}) => ({
+  year,
+  value: (cents(destination_eur) + cents(specific_eur)) / 100,
+}));
+const currentComplementCents = composition.components
+  .filter(row => row.id !== 'base')
+  .reduce((sum, row) => sum + cents(row.ordinary_monthly_eur), 0);
+complementRows.push({year: composition.year, value: currentComplementCents / 100});
+const totalRows = publicRows.map(({year, value}, i) => ({
+  year,
+  value: (cents(value) + cents(complementRows[i].value)) / 100,
+}));
+if (cents(totalRows.at(-1).value) !== cents(composition.ordinary_monthly_total_eur)) {
+  throw new Error('Public salary history does not match the latest composition');
+}
+const realPublicPay = {rows: deflateRows(publicRows), label: 'El sou base'};
+const realComplements = {rows: deflateRows(complementRows), label: 'El total dels complements'};
+const realTotalPay = {rows: deflateRows(totalRows), label: 'El sou brut'};
 function compositionChart(mobile) {
   const width = mobile ? 360 : 760, height = mobile ? 710 : 620;
   const colours = {state:'#1c6579',generalitat:'#ae372f'};
@@ -176,7 +202,9 @@ const dir = path.join(root,'assets/charts/professorat');
 await mkdir(dir,{recursive:true});
 for (const mobile of [false,true]) {
   const suffix = mobile ? '-mobile' : '';
-  await writeFile(path.join(dir,`sou-base-public${suffix}.svg`),chart(publicRows,mobile,'Sou base dels mestres · Pública','2005–2026 · Brut mensual ordinari','€',1400,200,'Sense complements ni pagues extres',2,realPublicRows));
+  await writeFile(path.join(dir,`sou-base-public${suffix}.svg`),chart(publicRows,mobile,'Sou base dels mestres · Pública','2005–2026 · Brut mensual ordinari','€',1400,200,'Sense complements ni pagues extres',2,realPublicPay));
+  await writeFile(path.join(dir,`complements-publics${suffix}.svg`),chart(complementRows,mobile,'Complements fixos dels mestres','2005–2026 · Brut mensual ordinari','€',1600,200,'Destinació, específic general i millora del servei (2026)',2,realComplements));
+  await writeFile(path.join(dir,`sou-total-public${suffix}.svg`),chart(totalRows,mobile,'Sou brut dels mestres · Pública','2005–2026 · Brut mensual ordinari','€',3000,500,'Sou base i complements fixos · Sense pagues extres',2,realTotalPay));
   await writeFile(path.join(dir,`sou-suecia${suffix}.svg`),chart(swedenRows,mobile,'Salari docent mitjà · Suècia','2014–2025 · Jornada completa equivalent','SEK',50000,10000,'Primària i secundària obligatòria · Nominal',0));
   await writeFile(path.join(dir,`components-sou${suffix}.svg`),compositionChart(mobile));
   await writeFile(path.join(dir,`titularitat-centres${suffix}.svg`),sectorCharts(mobile));

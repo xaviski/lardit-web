@@ -1,0 +1,31 @@
+{
+  "title": "Complements fixos mensuals del cos de mestres de la pública a Catalunya",
+  "profile": "Mestre d’infantil o primària a jornada completa, nivell de destinació 21, sense antiguitat, estadis ni complements singulars.",
+  "measure": "Mensualitat ordinària de tancament atribuïble a cada any. S’exclouen pagues extraordinàries, endarreriments i abonaments únics.",
+  "latest_year_source": "components-sou-2026.json",
+  "base_salary_source": "salaris-publics.json",
+  "deflator_source": "ipc-catalunya.json",
+  "rows": [
+    {"year": 2005, "destination_eur": 458.91, "specific_eur": 525.06, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/full20.pdf#page=1", "destination_source": "https://www.sindicat.net/wp-content/uploads/2023/01/eina349.pdf#page=4", "note": "Inclou l’increment de 10,98 € del component general abonat al març amb efectes de gener."},
+    {"year": 2006, "destination_eur": 468.09, "specific_eur": 551.43, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/full49.pdf#page=2", "note": "Inclou la revisió del component general de 15,84 € amb efectes de gener, sobre els 535,59 € de la taula prèvia. La destinació es documenta a l’Eina 369, p. 6.", "destination_source": "https://www.sindicat.net/wp-content/uploads/2023/01/eina369.pdf#page=6"},
+    {"year": 2007, "destination_eur": 477.46, "specific_eur": 563.54, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/eina389.pdf#page=3"},
+    {"year": 2008, "destination_eur": 487.01, "specific_eur": 576.52, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/eina407.pdf#page=2"},
+    {"year": 2009, "destination_eur": 496.76, "specific_eur": 588.06, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/eina423.pdf#page=3"},
+    {"year": 2010, "destination_eur": 473.35, "specific_eur": 558.66, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/full152.pdf#page=1"},
+    {"year": 2011, "destination_eur": 473.35, "specific_eur": 558.66, "source": "https://www.ccoo.cat/educacio/noticies/ajuntament-de-barcelona/perdua-salaria/"},
+    {"year": 2012, "destination_eur": 473.35, "specific_eur": 558.66, "source": "https://www.ccoo.cat/educacio/noticies/ajuntament-de-barcelona/perdua-salaria/"},
+    {"year": 2013, "destination_eur": 473.35, "specific_eur": 558.66, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/full222.pdf#page=1"},
+    {"year": 2014, "destination_eur": 473.35, "specific_eur": 558.66, "source": "https://publica.cat/wp-content/uploads/2014/09/PB_B563_SET2014-.pdf#page=1"},
+    {"year": 2015, "destination_eur": 473.35, "specific_eur": 558.66, "source": "https://www.ccoo.cat/educacio/noticies/publica/retribucions-de-lany-2015-cinc-any-mes/"},
+    {"year": 2016, "destination_eur": 478.09, "specific_eur": 564.25, "source": "https://publica.cat/wp-content/uploads/2016/02/retribucions-2016.pdf#page=1"},
+    {"year": 2017, "destination_eur": 482.88, "specific_eur": 569.90, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/full334.pdf#page=1"},
+    {"year": 2018, "destination_eur": 491.33, "specific_eur": 579.87, "source": "https://www.sindicat.net/wp-content/uploads/2022/02/full360.pdf#page=2", "note": "La taula diferencia l’abonament del fons addicional del 2018 de l’increment ordinari de 5,04 € a partir del gener del 2019."},
+    {"year": 2019, "destination_eur": 503.63, "specific_eur": 599.56, "source": "https://www.sindicat.net/wp-content/uploads/2023/01/full371.pdf#page=2"},
+    {"year": 2020, "destination_eur": 513.70, "specific_eur": 611.55, "source": "https://anpecatalunya.cat/retribuciones"},
+    {"year": 2021, "destination_eur": 518.33, "specific_eur": 617.06, "source": "https://www.ccoo.cat/educacio/noticies/saps-quant-cobraras-i-per-que-retribucions-2022/"},
+    {"year": 2022, "destination_eur": 536.47, "specific_eur": 638.68, "source": "https://www.ccoo.cat/educacio/noticies/saps-quant-cobraras-i-per-que-retribucions-2022/"},
+    {"year": 2023, "destination_eur": 555.25, "specific_eur": 661.03, "source": "https://www.ccoo.cat/educacio/wp-content/uploads/sites/139/2024/04/full-retribucions-2024-2-1-1.pdf#page=1", "note": "Columna 2023, inclòs el 0,5% retroactiu vinculat al PIB."},
+    {"year": 2024, "destination_eur": 569.13, "specific_eur": 677.59, "source": "https://www.ccoo.cat/educacio/wp-content/uploads/sites/139/2025/11/horari-i-retribucions-segons-tipus-de-jornada-i-complements-2025.pdf#page=1", "note": "Taula anterior a l’aplicació de l’increment retroactiu del 2,5% del 2025."},
+    {"year": 2025, "destination_eur": 583.36, "specific_eur": 694.53, "source": "https://www.boe.es/eli/es-ct/dl/2025/12/23/23", "note": "Reconstrucció aplicant el 2,5% a la taula definitiva del 2024. Concorda amb la taula oficial del 2026 abans de sumar el complement de millora, amb l’augment general de l’1,5%."}
+  ]
+}
