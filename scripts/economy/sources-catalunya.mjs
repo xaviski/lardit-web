@@ -83,23 +83,25 @@ function parseGdp(text, asOf) {
     // The export includes Spain after the Catalan table; stop at that boundary.
     if (!period) break;
     if (cells[1] === '..' || cells[1] === '') continue;
-    if (!/^-?\d+(?:,\d+)?$/.test(cells[1])) {
+    const gdp = /^(-?\d+(?:,\d+)?)(?:\s*\(([ap])\))?$/.exec(cells[1]);
+    if (!gdp) {
       throw new Error(`Catalunya GDP: unexpected PIB value ${cells[1]}.`);
     }
     observations.push({
       period: `${period[2]}-Q${period[1]}`,
-      value: Number(cells[1].replace(',', '.')),
-      flag: period[3] ?? '',
+      value: Number(gdp[1].replace(',', '.')),
+      // Idescat can mark GDP as advance even when the quarter is provisional.
+      flag: gdp[2] ?? period[3] ?? '',
     });
   }
   const selected = boundedSeries(observations, asOf, 24);
   const provisional = selected.filter((entry) => entry.flag === 'p').map((entry) => entry.period);
-  const estimated = selected.filter((entry) => entry.flag === 'a').map((entry) => entry.period);
+  const advance = selected.filter((entry) => entry.flag === 'a').map((entry) => entry.period);
   const series = selected.map(({ period, value }) => ({ period, value }));
   const note = [
     'Comptabilitat trimestral, revisió estadística 2024.',
     provisional.length ? `Dades provisionals: ${provisional.join(', ')}.` : '',
-    estimated.length ? `Dades d'avanç: ${estimated.join(', ')}.` : '',
+    advance.length ? `Dades d'avanç: ${advance.join(', ')}.` : '',
   ].filter(Boolean).join(' ');
   return {
     label: 'PIB real',

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { INDICATORS, REGIONS, fetchText, periodEnd, sourceUrl, validateSnapshot } from './shared.mjs';
 import { START, END, escapeHtml, renderDashboard, replaceDashboard, timeAxisTicks } from './render.mjs';
+import { fetchCatalunya } from './sources-catalunya.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const snapshot = JSON.parse(await fs.readFile(path.join(root, 'assets/data/economy.json'), 'utf8'));
@@ -42,6 +43,40 @@ test('La còpia publicada conté quatre territoris i setze indicadors vàlids', 
   assert.equal(validateSnapshot(snapshot), snapshot);
   assert.deepEqual(snapshot.regions.map((region) => region.id), REGIONS);
   assert.equal(snapshot.regions.reduce((total, region) => total + INDICATORS.filter((key) => region.indicators[key]).length, 0), 16);
+});
+
+test('El PIB d’Idescat accepta la marca d’avanç a la cel·la i conserva les dades provisionals de les altres files', async () => {
+  const gdpSsv = [
+    "Producte interior brut. Oferta. Dades corregides d'estacionalitat",
+    'Catalunya',
+    'Variació interanual en volum (%)',
+    ';PIB;Valor afegit brut',
+    'T3/2026 (p);2,9 (a);..',
+    'T2/2026 (p);3,0;3,1',
+    'T1/2026;-0,2;0,2',
+  ].join('\n');
+  const ine = (code, names, period) => ({
+    COD: code,
+    T3_Unidad: 'Tasas',
+    MetaData: names.map(Nombre => ({ Nombre })),
+    Data: [{ Anyo: 2026, T3_Periodo: period, Valor: 3 }],
+  });
+  const cpi = ine('IPC294107', ['Cataluña', 'Índice general', 'Variación anual'], 'M10');
+  const epa = ine('EPA452504', ['Cataluña', 'Ambos sexos', 'Total', 'Tasa de paro de la población'], 'T3');
+  const { cat: { indicators: { gdp } } } = await fetchCatalunya({
+    asOf: '2026-12-03',
+    fetchText: async () => gdpSsv,
+    fetchJson: async url => url.includes(cpi.COD) ? cpi : epa,
+  });
+  assert.deepEqual(gdp.series, [
+    { period: '2026-Q1', value: -0.2 },
+    { period: '2026-Q2', value: 3 },
+    { period: '2026-Q3', value: 2.9 },
+  ]);
+  assert.deepEqual(gdp.latest, { period: '2026-Q3', value: 2.9 });
+  assert.equal(gdp.latestStatus, 'advance');
+  assert.match(gdp.note, /Dades provisionals: 2026-Q2\./);
+  assert.match(gdp.note, /Dades d'avanç: 2026-Q3\./);
 });
 
 test('Els períodes es converteixen al final del mes o del trimestre en UTC', () => {
